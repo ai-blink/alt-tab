@@ -11,7 +11,9 @@ This file is the canonical, detailed English changelog. For every GitHub Release
 - **Security notices, data-loss risks, breaking changes, installation changes, and required user actions:** provide the complete information in all four languages.
 - **Internal refactors, test-only work, and developer-tooling changes:** may remain in the English changelog when they do not affect users.
 
-## [Unreleased]
+## [0.4.3] - Unreleased
+
+A patch release for window selection when the overlay opens, maximized windows, small screens, and accessible names. The occasional Alt+Tab press that Windows handles instead of Switchboard is not fixed yet; this version records more detail about it.
 
 ### Added
 

@@ -4,7 +4,7 @@
 
 Switchboard is a Windows 11 desktop overlay that makes switching between windows clearer and more dependable. It shows open windows with readable titles and uncropped previews, then adapts its layout to the number of windows and the available screen space.
 
-**Current version:** [v0.4.2](https://github.com/ai-blink/alt-tab/releases/tag/v0.4.2) · **Distribution:** Windows 11 x64 Portable
+**Current version:** [v0.4.3](https://github.com/ai-blink/alt-tab/releases/tag/v0.4.3) · **Distribution:** Windows 11 x64 Portable
 
 > This is a portable preview: extract the archive and run it without an installer. Builds without code signing may trigger a Windows SmartScreen warning.
 
@@ -25,7 +25,7 @@ Switchboard is a Windows 11 desktop overlay that makes switching between windows
 
 ## Install and run
 
-1. Extract Switchboard-v0.4.2-win-x64-Portable.zip into a new folder.
+1. Extract Switchboard-v0.4.3-win-x64-Portable.zip into a new folder.
 2. Run Switchboard.App.exe.
 3. If SmartScreen appears, verify the source, then choose **More info → Run anyway**.
 4. To exit, right-click the Switchboard icon in the taskbar notification area and choose **Exit**.

@@ -4,7 +4,7 @@
 
 Switchboard は、Windows 11 でのウィンドウ切り替えを、より見やすく安定させるデスクトップオーバーレイです。開いているウィンドウを読みやすいタイトルと切り取られないプレビューで表示し、ウィンドウ数と利用可能な画面領域に合わせてレイアウトを調整します。
 
-**現在のバージョン:** [v0.4.2](https://github.com/ai-blink/alt-tab/releases/tag/v0.4.2) · **配布形式:** Windows 11 x64 Portable
+**現在のバージョン:** [v0.4.3](https://github.com/ai-blink/alt-tab/releases/tag/v0.4.3) · **配布形式:** Windows 11 x64 Portable
 
 > インストーラーを使わず、アーカイブを展開して実行するポータブルプレビュー版です。コード署名されていないビルドでは Windows SmartScreen の警告が表示される場合があります。
 
@@ -25,7 +25,7 @@ Switchboard は、Windows 11 でのウィンドウ切り替えを、より見や
 
 ## インストールと実行
 
-1. Switchboard-v0.4.2-win-x64-Portable.zip を新しいフォルダーに展開します。
+1. Switchboard-v0.4.3-win-x64-Portable.zip を新しいフォルダーに展開します。
 2. Switchboard.App.exe を実行します。
 3. SmartScreen が表示された場合は、配布元を確認してから **詳細情報 → 実行** を選択します。
 4. 終了するには、タスクバーの通知領域にある Switchboard アイコンを右クリックし、**Exit** を選択します。

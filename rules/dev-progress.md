@@ -2,6 +2,8 @@
 
 ## Current
 
+- 2026-12-30 v0.4.3 준비(미출시): 버전 표기를 0.4.3으로 맞추고 Portable ZIP에 LICENSE.txt와 licenses 폴더를 넣는다. 변경 내용은 CHANGELOG 0.4.3. Release build 경고/오류 0, 단위 시험 141개 통과(실제 창을 만드는 OverlayInputTests 1개는 실행하지 않음). 태그·릴리즈·설치본 교체와 가상 PC 화면 확인은 남아 있다. Alt+Tab을 놓치는 원인은 미확정이다.
+
 - 2026-10-12 v0.4.2: 사용자 확인을 받은 전환 요청 적체 수정(b7d9326)의 재배포. Finish Line: 버전/문서/Portable 패키지/설치본을 v0.4.2로 맞추고 원격 main·태그·릴리즈에 반영. Acceptance Checks: Release build/test, 패키지/설치본/원격 asset 해시, 정상 실행. Scope Limit: 릴리즈 메타데이터·문서·배포. Review Budget: 최대 두 차례. Stop Rule: 게시 및 해시 검증 완료 후 종료.
 
 - 2026-10-12 v0.4.1 이후 재발 조사: PID 8488의 UI 스택은 Dispatcher.GetMessage, hook 스택은 RunHookMessageLoop에 있었고 native capture/menu/move mode도 0이었다. 사용자는 먹통 유지 상태에서 트레이를 누르면 깜빡이다 사라진다고 제보. 21:25:56.296~.728 사이 약 0.43초에 Alt+Tab 처리 10건과 반복 show/hide를 확인했다. 기존 DispatcherPriority.Input의 native-input 대기 경로 및 무제한 UI 요청 적재를 좁혀, Normal 우선순위와 단일 대기 ticket을 적용했다. 명시적 show/hide는 오래된 ticket을 취소해 트레이로 연 창을 뒤늦은 요청이 닫지 못하게 한다. Native 활성화는 변경하지 않는다. Finish Line: 전환 요청 적체/연속 토글 차단 및 로컬 실행본 확인. Acceptance Checks: 요청 합치기/취소/동시성 회귀 테스트, 전체 테스트, 실행본 해시, 사용자 반복 전환 확인. Scope Limit: App의 단축키 전달/대기 요청 관리. Review Budget: 최대 두 차례. Stop Rule: 사용자 확인 후 장시간 재발 관찰로 넘긴다.

@@ -4,7 +4,7 @@
 
 Switchboard 是一款 Windows 11 桌面叠加层，可让窗口切换更清晰、更可靠。它以易读的标题和不裁切的预览显示已打开的窗口，并根据窗口数量和可用屏幕空间调整布局。
 
-**当前版本：** [v0.4.2](https://github.com/ai-blink/alt-tab/releases/tag/v0.4.2) · **发布形式：** Windows 11 x64 Portable
+**当前版本：** [v0.4.3](https://github.com/ai-blink/alt-tab/releases/tag/v0.4.3) · **发布形式：** Windows 11 x64 Portable
 
 > 这是免安装的便携预览版：解压后即可运行。未进行代码签名的构建可能会触发 Windows SmartScreen 警告。
 
@@ -25,7 +25,7 @@ Switchboard 是一款 Windows 11 桌面叠加层，可让窗口切换更清晰�
 
 ## 安装与运行
 
-1. 将 Switchboard-v0.4.2-win-x64-Portable.zip 解压到一个新文件夹。
+1. 将 Switchboard-v0.4.3-win-x64-Portable.zip 解压到一个新文件夹。
 2. 运行 Switchboard.App.exe。
 3. 如果出现 SmartScreen，请确认来源后选择 **更多信息 → 仍要运行**。
 4. 如需退出，在任务栏通知区域中右键 Switchboard 图标，然后选择 **Exit**。
