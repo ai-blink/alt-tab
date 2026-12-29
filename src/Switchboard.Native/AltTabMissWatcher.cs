@@ -14,6 +14,8 @@ public sealed class AltTabMissWatcher : IDisposable
     private const uint EventSystemSwitchStart = 0x0014;
     private const uint WinEventOutOfContext = 0x0000;
     private const uint WinEventSkipOwnProcess = 0x0002;
+    private const int VkShift = 0x10;
+    private const int VkControl = 0x11;
     private const int VkMenu = 0x12;
     private const string ShellSwitcherClass = "XamlExplorerHostIslandWindow";
 
@@ -66,7 +68,7 @@ public sealed class AltTabMissWatcher : IDisposable
 
         var className = GetClass(hwnd);
 
-        if (className == ShellSwitcherClass && (GetAsyncKeyState(VkMenu) & 0x8000) != 0)
+        if (className == ShellSwitcherClass && IsKeyDown(VkMenu))
         {
             Report("shell-switcher-foreground");
             return;
@@ -88,8 +90,12 @@ public sealed class AltTabMissWatcher : IDisposable
         }
 
         lastReportTimestamp = now;
-        onMiss($"{signal}; previous foreground {DescribeWindow(lastForegroundWindow)}");
+        onMiss(
+            $"{signal}; previous foreground {DescribeWindow(lastForegroundWindow)}; " +
+            $"ctrl={IsKeyDown(VkControl)} shift={IsKeyDown(VkShift)}; self {DescribeElevation((uint)Environment.ProcessId)}");
     }
+
+    private static bool IsKeyDown(int virtualKey) => (GetAsyncKeyState(virtualKey) & 0x8000) != 0;
 
     private static string DescribeWindow(nint hwnd)
     {
@@ -106,7 +112,7 @@ public sealed class AltTabMissWatcher : IDisposable
             using var process = Process.GetProcessById((int)processId);
             processName = process.ProcessName;
         }
-        catch (ArgumentException)
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
         {
             processName = "exited";
         }
@@ -133,9 +139,14 @@ public sealed class AltTabMissWatcher : IDisposable
 
             try
             {
-                return GetTokenInformation(token, TokenElevation, out var elevated, sizeof(int), out _) && elevated != 0
+                var elevation = GetTokenInformation(token, TokenElevation, out var elevated, sizeof(int), out _) && elevated != 0
                     ? "elevated"
                     : "not-elevated";
+
+                // A uiAccess window also hides its input from the hook although it is not elevated.
+                return GetTokenInformation(token, TokenUiAccess, out var uiAccess, sizeof(int), out _) && uiAccess != 0
+                    ? $"{elevation}+uiAccess"
+                    : elevation;
             }
             finally
             {
@@ -157,6 +168,7 @@ public sealed class AltTabMissWatcher : IDisposable
     private const uint ProcessQueryLimitedInformation = 0x1000;
     private const uint TokenQuery = 0x0008;
     private const int TokenElevation = 20;
+    private const int TokenUiAccess = 26;
 
     private delegate void WinEventProc(nint hook, uint eventType, nint hwnd, int objectId, int childId, uint thread, uint time);
 

@@ -12,6 +12,7 @@ public sealed class LowLevelAltTabHookRegistration : IDisposable
     private const int WmQuit = 0x0012;
     private const int VkTab = 0x09;
     private const int VkMenu = 0x12;
+    private const int LlkHfInjected = 0x10;
     private const int LlkHfAltdown = 0x20;
 
     // Windows abandons a low-level hook call after LowLevelHooksTimeout (500 ms here) and hands Alt+Tab
@@ -21,6 +22,7 @@ public sealed class LowLevelAltTabHookRegistration : IDisposable
     private readonly Action onAltTab;
     private readonly Action<int>? onLateAltTab;
     private readonly AltTabKeyFilter keyFilter = new();
+    private readonly AltTabHookActivity activity = new(Environment.TickCount64);
     private readonly LowLevelKeyboardProc callback;
     private readonly ManualResetEventSlim registrationCompleted = new(false);
     private readonly Thread hookThread;
@@ -44,6 +46,8 @@ public sealed class LowLevelAltTabHookRegistration : IDisposable
     public int ErrorCode { get; private set; }
 
     public bool IsRegistered => Volatile.Read(ref hookHandle) != 0;
+
+    public string DescribeActivity() => activity.Describe(Environment.TickCount64);
 
     public static LowLevelAltTabHookRegistration TryRegister(Action onAltTab, Action<int>? onLateAltTab = null)
     {
@@ -146,6 +150,7 @@ public sealed class LowLevelAltTabHookRegistration : IDisposable
     {
         var info = Marshal.PtrToStructure<KeyboardHookInfo>(lParam);
         deliveryDelayMs = 0;
+        activity.RecordKeyEvent(Environment.TickCount64);
 
         if (info.VirtualKeyCode != VkTab)
         {
@@ -158,7 +163,14 @@ public sealed class LowLevelAltTabHookRegistration : IDisposable
         var isTabKeyDown = wParam is WmKeydown or WmSyskeydown;
         var isTabKeyUp = wParam is WmKeyup or WmSyskeyup;
         var isAltDown = (info.Flags & LlkHfAltdown) != 0 || IsKeyDown(VkMenu);
-        return keyFilter.Process(isTabKeyDown, isTabKeyUp, isAltDown, info.Time);
+        var action = keyFilter.Process(isTabKeyDown, isTabKeyUp, isAltDown, info.Time);
+
+        if (isTabKeyDown)
+        {
+            activity.RecordTabPress(action, (info.Flags & LlkHfInjected) != 0, Environment.TickCount64);
+        }
+
+        return action;
     }
 
     private static bool IsKeyDown(int virtualKey) => (GetAsyncKeyState(virtualKey) & 0x8000) != 0;

@@ -243,7 +243,7 @@ public partial class MainWindow : Window
             }
 
             AltTabDiagnosticsLog.Write(
-                $"alt-tab-dispatch ticket={ticket} wait={Environment.TickCount64 - receivedAt}ms");
+                $"alt-tab-dispatch ticket={ticket} wait={Environment.TickCount64 - receivedAt}ms; {altTabHookRegistration?.DescribeActivity()}");
             OnHookAltTab();
         }), DispatcherPriority.Normal);
     }
@@ -253,7 +253,8 @@ public partial class MainWindow : Window
     // observed, reinstall the hook; the next Alt+Tab that reaches the hook confirms the cause in the log.
     private void OnWindowsSwitcherShown(string detail)
     {
-        AltTabDiagnosticsLog.Write($"windows-switcher-shown {detail}");
+        // Read before the reinstall below replaces the registration and its history.
+        AltTabDiagnosticsLog.Write($"windows-switcher-shown {detail}; {altTabHookRegistration?.DescribeActivity()}");
         var now = DateTimeOffset.Now;
 
         if (now - lastHookReinstall < HookReinstallCooldown)
