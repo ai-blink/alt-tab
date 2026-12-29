@@ -10,6 +10,7 @@ public sealed class Win32NativeWindowProvider : INativeWindowProvider, IWindowCa
 {
     private const int GwlExStyle = -20;
     private const uint GwOwner = 4;
+    private const long WsExTopmost = 0x00000008L;
     private const long WsExToolWindow = 0x00000080L;
     private const long WsExAppWindow = 0x00040000L;
     private const int DwmwaCloaked = 14;
@@ -85,7 +86,8 @@ public sealed class Win32NativeWindowProvider : INativeWindowProvider, IWindowCa
                 ThumbnailBrush: CreateBrush(appName),
                 IsActive: hwnd == foregroundWindow,
                 IsFavorite: false,
-                LastActivatedAt: now.AddMilliseconds(-index)));
+                LastActivatedAt: now.AddMilliseconds(-index),
+                IsTopmost: (GetWindowLongPtr(hwnd, GwlExStyle).ToInt64() & WsExTopmost) == WsExTopmost));
 
             index++;
             return true;

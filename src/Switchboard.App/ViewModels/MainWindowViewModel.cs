@@ -51,7 +51,7 @@ public partial class MainWindowViewModel : ObservableObject
         this.userSettingsStore = userSettingsStore;
         allWindows = windowCatalog.GetOpenWindows();
         ApplyUserSettings(userSettingsStore.Load());
-        SelectedWindow = PickDefaultWindow();
+        SelectedWindow = WindowSelection.PickOnOpen(VisibleWindows);
         PropertyChanged += OnViewModelPropertyChanged;
     }
 
@@ -405,6 +405,14 @@ public partial class MainWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(WindowCountLabel));
     }
 
+    // Separate from RefreshWindows, which keeps the user's choice while the overlay stays open
+    // and returns early when the window list looks the same.
+    public void RefreshWindowsForOpening()
+    {
+        RefreshWindows();
+        SelectedWindow = WindowSelection.PickOnOpen(VisibleWindows);
+    }
+
     private static bool HasSamePresentation(
         IReadOnlyList<WindowSnapshot> current,
         IReadOnlyList<WindowSnapshot> refreshed)
@@ -426,7 +434,8 @@ public partial class MainWindowViewModel : ObservableObject
                 left.ThumbnailLabel != right.ThumbnailLabel ||
                 left.ThumbnailBrush != right.ThumbnailBrush ||
                 left.IsActive != right.IsActive ||
-                left.IsFavorite != right.IsFavorite)
+                left.IsFavorite != right.IsFavorite ||
+                left.IsTopmost != right.IsTopmost)
             {
                 return false;
             }
@@ -449,9 +458,6 @@ public partial class MainWindowViewModel : ObservableObject
             _ = windowCloser.TryClose(window);
         }
     }
-
-    private WindowSnapshot? PickDefaultWindow() =>
-        VisibleWindows.FirstOrDefault(window => window.IsActive) ?? VisibleWindows.FirstOrDefault();
 
     private int VerticalSelectionStep => GridColumnCount;
 

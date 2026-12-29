@@ -52,6 +52,78 @@ public sealed class MainWindowViewModelRefreshTests
     }
 
     [Fact]
+    public void Opening_again_selects_the_previous_window_instead_of_the_old_choice()
+    {
+        var catalog = new StubWindowCatalog(CreateRankedWindows("charmap", "notepad", "terminal"));
+        var viewModel = CreateViewModel(catalog);
+        viewModel.RefreshWindowsForOpening();
+        Assert.Equal("notepad", viewModel.SelectedWindow?.Id);
+
+        viewModel.SelectNextWindow();
+        Assert.Equal("terminal", viewModel.SelectedWindow?.Id);
+        catalog.Windows = CreateRankedWindows("terminal", "charmap", "notepad");
+        viewModel.RefreshWindowsForOpening();
+
+        Assert.Equal("charmap", viewModel.SelectedWindow?.Id);
+    }
+
+    [Fact]
+    public void Opening_again_resets_the_selection_even_when_the_windows_did_not_change()
+    {
+        var viewModel = CreateViewModel(new StubWindowCatalog(CreateRankedWindows("charmap", "notepad", "terminal")));
+        viewModel.SelectNextWindow();
+        Assert.Equal("terminal", viewModel.SelectedWindow?.Id);
+
+        viewModel.RefreshWindowsForOpening();
+
+        Assert.Equal("notepad", viewModel.SelectedWindow?.Id);
+    }
+
+    [Fact]
+    public void Refreshing_while_open_keeps_the_selection_the_user_moved_to()
+    {
+        var catalog = new StubWindowCatalog(CreateRankedWindows("charmap", "notepad", "terminal"));
+        var viewModel = CreateViewModel(catalog);
+        viewModel.RefreshWindowsForOpening();
+        viewModel.SelectNextWindow();
+
+        // Once the overlay is in front no listed window is active, and a new window may appear.
+        catalog.Windows = CreateRankedWindows("new", "charmap", "notepad", "terminal")
+            .Select(window => window with { IsActive = false })
+            .ToArray();
+        viewModel.RefreshWindows();
+
+        Assert.Equal("terminal", viewModel.SelectedWindow?.Id);
+    }
+
+    [Theory]
+    [InlineData(WindowSortMode.Recent)]
+    [InlineData(WindowSortMode.App)]
+    [InlineData(WindowSortMode.Monitor)]
+    [InlineData(WindowSortMode.Title)]
+    [InlineData(WindowSortMode.Favorites)]
+    public void Opening_selects_the_previous_window_in_every_sort_mode(WindowSortMode sortMode)
+    {
+        var viewModel = CreateViewModel(new StubWindowCatalog(CreateRankedWindows("m-active", "z-previous", "a-oldest")));
+        viewModel.SelectedSortMode = sortMode;
+
+        viewModel.RefreshWindowsForOpening();
+
+        Assert.Equal("z-previous", viewModel.SelectedWindow?.Id);
+    }
+
+    [Fact]
+    public void Opening_with_a_search_left_in_place_selects_among_the_matching_windows()
+    {
+        var viewModel = CreateViewModel(new StubWindowCatalog(CreateRankedWindows("charmap", "notepad", "terminal")));
+        viewModel.SearchText = "term";
+
+        viewModel.RefreshWindowsForOpening();
+
+        Assert.Equal("terminal", viewModel.SelectedWindow?.Id);
+    }
+
+    [Fact]
     public void CloseWindowCommand_requests_close_for_supplied_window()
     {
         var window = CreateWindow("Project", DateTimeOffset.UtcNow);
@@ -254,6 +326,17 @@ public sealed class MainWindowViewModelRefreshTests
         IWindowCloser? closer = null,
         IUserSettingsStore? settingsStore = null) =>
         new(catalog, new StubWindowActivator(), closer ?? new StubWindowCloser(), settingsStore ?? new StubSettingsStore());
+
+    // The first id is the active window; the rest follow from most to least recently used.
+    private static WindowSnapshot[] CreateRankedWindows(params string[] ids)
+    {
+        var now = DateTimeOffset.UtcNow;
+
+        return ids
+            .Select((id, index) => new WindowSnapshot(
+                id, id.GetHashCode(), id, id, "Primary", "APP", "#111111", index == 0, false, now.AddMilliseconds(-index)))
+            .ToArray();
+    }
 
     private static WindowSnapshot CreateWindow(string title, DateTimeOffset lastActivatedAt) =>
         new("editor", 1, "Editor", title, "Primary", "CODE", "#111111", true, false, lastActivatedAt);

@@ -87,15 +87,27 @@ public partial class MainWindow : Window
     public void ShowOverlay()
     {
         altTabRequestGate.CancelPending();
-        if (!IsVisible)
+        var isOpening = !IsVisible;
+
+        if (isOpening)
         {
             RememberForegroundWindow();
+            viewModel.RefreshWindowsForOpening();
+        }
+        else
+        {
+            RefreshWindowCatalog();
         }
 
-        RefreshWindowCatalog();
         ApplyContentSizedBounds();
         ShowInTaskbar = true;
         Show();
+
+        if (isOpening && viewModel.SelectedWindow is not null)
+        {
+            WindowList.ScrollIntoView(viewModel.SelectedWindow);
+        }
+
         StartRefreshTimer();
         var hwnd = new WindowInteropHelper(this).Handle;
         _ = ForegroundWindowPresenter.TryPresent(hwnd, viewModel.IsAlwaysOnTop);

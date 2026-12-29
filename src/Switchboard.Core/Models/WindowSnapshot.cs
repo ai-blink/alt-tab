@@ -10,4 +10,5 @@ public sealed record WindowSnapshot(
     string ThumbnailBrush,
     bool IsActive,
     bool IsFavorite,
-    DateTimeOffset LastActivatedAt);
+    DateTimeOffset LastActivatedAt,
+    bool IsTopmost = false);

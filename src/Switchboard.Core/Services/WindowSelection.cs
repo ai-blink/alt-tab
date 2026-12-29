@@ -26,6 +26,17 @@ public static class WindowSelection
         return windows[0];
     }
 
+    // Like Windows Alt+Tab, a newly opened switcher points at the window used just before the active one.
+    // Always-on-top windows lead the z-order LastActivatedAt comes from, so they say nothing about recent use.
+    public static WindowSnapshot? PickOnOpen(IReadOnlyList<WindowSnapshot> windows)
+    {
+        var others = windows.Where(window => !window.IsActive).ToList();
+
+        return others.Where(window => !window.IsTopmost).MaxBy(window => window.LastActivatedAt)
+            ?? others.MaxBy(window => window.LastActivatedAt)
+            ?? windows.FirstOrDefault();
+    }
+
     public static WindowSnapshot? Move(
         IReadOnlyList<WindowSnapshot> windows,
         WindowSnapshot? selectedWindow,
