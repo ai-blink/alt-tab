@@ -21,6 +21,7 @@ This file is the canonical, detailed English changelog. For every GitHub Release
 ### Fixed
 
 - Every time the overlay opens it now selects the window used just before the current one, as Windows Alt+Tab does, instead of keeping the choice from last time. Always-on-top windows are passed over unless nothing else is left, and the selection is still kept while the overlay stays open.
+- The search box hint is no longer cut off on small screens such as 1024x768: it is shorter, the full sentence moved to the tooltip, and the Ctrl+K badge, which had no shortcut behind it, is gone.
 - Closing the overlay with Alt+Tab no longer shrinks a maximized or snapped window; only a minimized window is restored.
 - Building from source works with any installed .NET 10 SDK instead of only the 10.0.1xx band.
 

@@ -6,7 +6,8 @@
     <!-- Overlay -->
     <sys:String x:Key="Main.WindowCount">{0} 个窗口</sys:String>
     <sys:String x:Key="Main.WindowCount.Single">1 个窗口</sys:String>
-    <sys:String x:Key="Main.SearchPlaceholder">按窗口标题或应用名称搜索</sys:String>
+    <sys:String x:Key="Main.SearchPlaceholder">搜索窗口</sys:String>
+    <sys:String x:Key="Main.SearchTooltip">按窗口标题或应用名称搜索</sys:String>
     <sys:String x:Key="Main.SortButton">排序：{0}</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthHeading">应用名称长度</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthDetail">窗口卡片上图标旁显示的应用名称的最大字数。若窗口标题已以应用名称开头，则不显示。</sys:String>

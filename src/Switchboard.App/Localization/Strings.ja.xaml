@@ -6,7 +6,8 @@
     <!-- Overlay -->
     <sys:String x:Key="Main.WindowCount">{0} 個のウィンドウ</sys:String>
     <sys:String x:Key="Main.WindowCount.Single">1 個のウィンドウ</sys:String>
-    <sys:String x:Key="Main.SearchPlaceholder">ウィンドウのタイトルやアプリ名で検索</sys:String>
+    <sys:String x:Key="Main.SearchPlaceholder">検索</sys:String>
+    <sys:String x:Key="Main.SearchTooltip">ウィンドウのタイトルやアプリ名で検索</sys:String>
     <sys:String x:Key="Main.SortButton">並べ替え: {0}</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthHeading">アプリ名の長さ</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthDetail">ウィンドウカードのアイコンの横に表示するアプリ名の最大文字数です。ウィンドウタイトルがアプリ名で始まる場合は表示しません。</sys:String>

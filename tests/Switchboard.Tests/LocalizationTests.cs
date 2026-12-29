@@ -68,7 +68,7 @@ public sealed class LocalizationTests
             .ToHashSet();
     }
 
-    private static string AppSourceDirectory()
+    internal static string AppSourceDirectory()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
 

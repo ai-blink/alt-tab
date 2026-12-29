@@ -6,7 +6,8 @@
     <!-- Overlay -->
     <sys:String x:Key="Main.WindowCount">창 {0}개</sys:String>
     <sys:String x:Key="Main.WindowCount.Single">창 1개</sys:String>
-    <sys:String x:Key="Main.SearchPlaceholder">창 제목이나 앱 이름으로 검색</sys:String>
+    <sys:String x:Key="Main.SearchPlaceholder">창 검색</sys:String>
+    <sys:String x:Key="Main.SearchTooltip">창 제목이나 앱 이름으로 검색</sys:String>
     <sys:String x:Key="Main.SortButton">정렬: {0}</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthHeading">앱 이름 길이</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthDetail">창 카드에서 아이콘 옆에 보여 줄 앱 이름의 최대 글자수입니다. 앱 이름이 창 제목과 겹치면 표시하지 않습니다.</sys:String>

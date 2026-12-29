@@ -668,7 +668,7 @@
                         Padding="16,10">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="120" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
@@ -698,7 +698,6 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="26" />
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="70" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0"
                                            VerticalAlignment="Center"
@@ -712,7 +711,8 @@
                                            FontSize="15"
                                            Foreground="{Binding MutedTextBrush}"
                                            IsHitTestVisible="False"
-                                           Text="{DynamicResource Main.SearchPlaceholder}">
+                                           Text="{DynamicResource Main.SearchPlaceholder}"
+                                           TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -734,20 +734,8 @@
                                          FontSize="15"
                                          Foreground="{Binding TextBrush}"
                                          CaretBrush="{Binding AccentBrush}"
-                                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-                                <Border Grid.Column="2"
-                                        Height="24"
-                                        VerticalAlignment="Center"
-                                        Background="{Binding SegmentBackground}"
-                                        CornerRadius="4"
-                                        Padding="6,1">
-                                    <TextBlock HorizontalAlignment="Center"
-                                               VerticalAlignment="Center"
-                                               FontFamily="Cascadia Mono, Consolas"
-                                               FontSize="12"
-                                               Foreground="{Binding MutedTextBrush}"
-                                               Text="Ctrl+K" />
-                                </Border>
+                                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="{DynamicResource Main.SearchTooltip}" />
                             </Grid>
                         </Border>
 

@@ -6,7 +6,8 @@
     <!-- Overlay -->
     <sys:String x:Key="Main.WindowCount">{0} windows</sys:String>
     <sys:String x:Key="Main.WindowCount.Single">1 window</sys:String>
-    <sys:String x:Key="Main.SearchPlaceholder">Search by window title or app name</sys:String>
+    <sys:String x:Key="Main.SearchPlaceholder">Search</sys:String>
+    <sys:String x:Key="Main.SearchTooltip">Search by window title or app name</sys:String>
     <sys:String x:Key="Main.SortButton">Sort: {0}</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthHeading">App name length</sys:String>
     <sys:String x:Key="Appearance.AppNameLengthDetail">Maximum characters of the app name shown next to the icon on window cards. The name is hidden when the window title already starts with it.</sys:String>
