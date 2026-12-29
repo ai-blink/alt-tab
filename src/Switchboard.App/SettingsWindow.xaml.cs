@@ -31,7 +31,17 @@ public partial class SettingsWindow : Window
     private void OnReturnSavedClick(object sender, RoutedEventArgs e) =>
         ReturnToSavedPositionRequested?.Invoke();
 
-    private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
+    // Escape reaches this only when no control used it, for example to close an open drop-down list.
+    protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+
+        if (!e.Handled && e.Key == System.Windows.Input.Key.Escape)
+        {
+            e.Handled = true;
+            Close();
+        }
+    }
 
     // Task Scheduler is the source of truth for this option, so it is read back instead of persisted.
     private async void OnElevatedAutoStartClick(object sender, RoutedEventArgs e)

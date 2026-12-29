@@ -45,7 +45,6 @@
     <sys:String x:Key="Settings.Tab.Position">⌖  위치와 이동</sys:String>
     <sys:String x:Key="Settings.Tab.Appearance">◐  모양과 크기</sys:String>
     <sys:String x:Key="Settings.Tab.Behavior">⌨  기본 동작</sys:String>
-    <sys:String x:Key="Settings.CloseTooltip">설정 닫기</sys:String>
     <sys:String x:Key="Settings.Subtitle">표시 위치, 화면 크기, 기본 동작을 나눠 관리합니다.</sys:String>
 
     <!-- Position & Move -->

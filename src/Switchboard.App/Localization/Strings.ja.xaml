@@ -45,7 +45,6 @@
     <sys:String x:Key="Settings.Tab.Position">⌖  位置と移動</sys:String>
     <sys:String x:Key="Settings.Tab.Appearance">◐  外観とサイズ</sys:String>
     <sys:String x:Key="Settings.Tab.Behavior">⌨  基本動作</sys:String>
-    <sys:String x:Key="Settings.CloseTooltip">設定を閉じる</sys:String>
     <sys:String x:Key="Settings.Subtitle">表示位置、画面サイズ、基本動作を分けて管理します。</sys:String>
 
     <!-- Position & Move -->

@@ -45,7 +45,6 @@
     <sys:String x:Key="Settings.Tab.Position">⌖  Position &amp; Move</sys:String>
     <sys:String x:Key="Settings.Tab.Appearance">◐  Appearance &amp; Size</sys:String>
     <sys:String x:Key="Settings.Tab.Behavior">⌨  Behavior</sys:String>
-    <sys:String x:Key="Settings.CloseTooltip">Close settings</sys:String>
     <sys:String x:Key="Settings.Subtitle">Manage position, size, and behavior separately.</sys:String>
 
     <!-- Position & Move -->

@@ -41,6 +41,7 @@
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Content" Value="&#xE8BB;" />
             <Setter Property="ToolTip" Value="{DynamicResource Main.CloseWindowTooltip}" />
+            <Setter Property="AutomationProperties.Name" Value="{DynamicResource Main.CloseWindowTooltip}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -599,6 +600,7 @@
         </Style>
 
         <Style x:Key="WindowCardItemStyle" TargetType="ListBoxItem">
+            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Margin" Value="0,0,6,8" />
             <Setter Property="Background" Value="Transparent" />
@@ -728,6 +730,7 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                                 <TextBox Grid.Column="1"
+                                         AutomationProperties.Name="{DynamicResource Main.SearchTooltip}"
                                          VerticalContentAlignment="Center"
                                          Background="Transparent"
                                          BorderThickness="0"
@@ -769,7 +772,7 @@
                             <Button x:Name="SortMenuButton"
                                     Height="40"
                                     Margin="0,0,10,0"
-                                    AutomationProperties.Name="Sort windows"
+                                    AutomationProperties.Name="{DynamicResource Main.SortTooltip}"
                                     Click="OnSortMenuButtonClick"
                                     Style="{StaticResource SortMenuButtonStyle}"
                                     ToolTip="{DynamicResource Main.SortTooltip}">
@@ -790,23 +793,25 @@
 
                             <Button x:Name="SettingsButton"
                                     Content="&#xE713;"
-                                    AutomationProperties.Name="Settings"
+                                    AutomationProperties.Name="{DynamicResource Main.SettingsTooltip}"
                                     Click="OnSettingsButtonClick"
                                     Margin="0,0,10,0"
                                     Style="{StaticResource ChromeButtonStyle}"
                                     ToolTip="{DynamicResource Main.SettingsTooltip}" />
                             <ToggleButton Content="&#xE718;"
-                                          AutomationProperties.Name="Always on top"
+                                          AutomationProperties.Name="{DynamicResource Main.AlwaysOnTopTooltip}"
                                           IsChecked="{Binding IsAlwaysOnTop}"
                                           Margin="0,0,10,0"
                                           Style="{StaticResource ChromeToggleButtonStyle}"
                                           ToolTip="{DynamicResource Main.AlwaysOnTopTooltip}" />
                             <Button Content="&#xE72C;"
+                                    AutomationProperties.Name="{DynamicResource Main.RefreshTooltip}"
                                     Command="{Binding RefreshCommand}"
                                     Margin="0,0,10,0"
                                     Style="{StaticResource ChromeButtonStyle}"
                                     ToolTip="{DynamicResource Main.RefreshTooltip}" />
                             <Button Content="&#xE8BB;"
+                                    AutomationProperties.Name="{DynamicResource Main.CloseTooltip}"
                                     Click="OnCloseClick"
                                     Style="{StaticResource ChromeButtonStyle}"
                                     ToolTip="{DynamicResource Main.CloseTooltip}" />

@@ -41,6 +41,61 @@ public sealed class OverlayMarkupTests
             $"'{strings[hint]}' needs {TextWidth(strings[hint], 15, FontWeights.Normal):0}px but only {available:0}px is free.");
     }
 
+    [Theory]
+    [InlineData("MainWindow.xaml")]
+    [InlineData("SettingsWindow.xaml")]
+    public void Every_control_has_a_translated_accessible_name(string file)
+    {
+        var markup = LoadMarkup(file);
+        var controls = markup.Descendants()
+            .Where(element => element.Name.LocalName is "Button" or "ToggleButton" or "RadioButton" or "CheckBox" or "ComboBox" or "TextBox")
+            .ToList();
+        var unnamed = controls
+            .Where(element =>
+                AccessibleNameKey(markup, element) is null &&
+                // Text content doubles as the name; percentages read the same in every language.
+                ResourceKey((string?)element.Attribute("Content")) is null &&
+                !Regex.IsMatch((string?)element.Attribute("Content") ?? "", @"^\d+%$"))
+            .Select(element => element.ToString(SaveOptions.DisableFormatting)[..Math.Min(160, element.ToString(SaveOptions.DisableFormatting).Length)]);
+
+        Assert.NotEmpty(controls);
+        Assert.Empty(unnamed);
+    }
+
+    [Fact]
+    public void Window_cards_are_announced_by_window_title()
+    {
+        var markup = LoadMarkup("MainWindow.xaml");
+
+        Assert.Equal("{Binding Title}", StyleSetter(markup, "WindowCardItemStyle", "AutomationProperties.Name"));
+    }
+
+    [Fact]
+    public void Settings_window_relies_on_its_title_bar_for_the_close_button()
+    {
+        var markup = LoadMarkup("SettingsWindow.xaml");
+
+        Assert.Null(markup.Root!.Attribute("WindowStyle"));
+        Assert.DoesNotContain(
+            markup.Descendants(Presentation + "Button"),
+            button => button.Attribute("IsCancel") is not null || (string?)button.Attribute("Content") == "×");
+    }
+
+    private static string? AccessibleNameKey(XDocument markup, XElement element)
+    {
+        var name = (string?)element.Attribute("AutomationProperties.Name");
+        var style = Regex.Match((string?)element.Attribute("Style") ?? "", @"^\{StaticResource (\w+)\}$");
+
+        return ResourceKey(name ?? (style.Success ? StyleSetter(markup, style.Groups[1].Value, "AutomationProperties.Name") : null));
+    }
+
+    private static string? StyleSetter(XDocument markup, string styleKey, string property) =>
+        (string?)markup.Descendants(Presentation + "Style")
+            .Single(style => (string?)style.Attribute(Xaml + "Key") == styleKey)
+            .Elements(Presentation + "Setter")
+            .SingleOrDefault(setter => (string?)setter.Attribute("Property") == property)
+            ?.Attribute("Value");
+
     private static double ToolsWidth(IReadOnlyDictionary<string, string> strings)
     {
         var views = new[] { "Main.View.Grid", "Main.View.Compact", "Main.View.List" }
