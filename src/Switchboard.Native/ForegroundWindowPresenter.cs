@@ -15,6 +15,9 @@ public static class ForegroundWindowPresenter
 
     public static nint GetCurrentWindow() => GetForegroundWindow();
 
+    // SW_RESTORE also shrinks maximized and snapped windows, so only a minimized window may receive it.
+    public static int? SelectRestoreCommand(bool isMinimized) => isMinimized ? SwRestore : null;
+
     public static bool TryPresent(nint hwnd, bool keepTopmost)
     {
         if (hwnd == 0 || !IsWindow(hwnd))
@@ -64,7 +67,11 @@ public static class ForegroundWindowPresenter
             return false;
         }
 
-        _ = ShowWindow(hwnd, SwRestore);
+        if (SelectRestoreCommand(IsIconic(hwnd)) is { } restoreCommand)
+        {
+            _ = ShowWindow(hwnd, restoreCommand);
+        }
+
         var currentThread = GetCurrentThreadId();
         var foregroundThread = GetWindowThreadProcessId(GetForegroundWindow(), out _);
         var targetThread = GetWindowThreadProcessId(hwnd, out _);
@@ -101,6 +108,9 @@ public static class ForegroundWindowPresenter
 
     [DllImport("user32.dll")]
     private static extern bool IsWindow(nint hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsIconic(nint hWnd);
 
     [DllImport("user32.dll")]
     private static extern bool ShowWindow(nint hWnd, int nCmdShow);
