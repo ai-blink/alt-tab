@@ -99,6 +99,8 @@ dotnet publish src/Switchboard.App/Switchboard.App.csproj `
   -p:DebugSymbols=false
 ~~~
 
+公開ビルドでは、LICENSE.txt と、同梱されるサードパーティ コンポーネントの通知を収めた licenses フォルダーも出力されます。両方をリリース ZIP に含めてください。
+
 リリース ZIP は Switchboard-v{version}-win-x64-Portable.zip の命名規則を使用します。バージョンごとの変更は [CHANGELOG.md](CHANGELOG.md) を参照してください。
 
 ## プロジェクト文書

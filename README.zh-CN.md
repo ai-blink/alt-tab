@@ -99,6 +99,8 @@ dotnet publish src/Switchboard.App/Switchboard.App.csproj `
   -p:DebugSymbols=false
 ~~~
 
+发布构建还会生成 LICENSE.txt，以及包含所附第三方组件声明的 licenses 文件夹。请将两者一并放入发布 ZIP。
+
 发布 ZIP 文件使用 Switchboard-v{version}-win-x64-Portable.zip 命名格式。请参阅 [CHANGELOG.md](CHANGELOG.md) 了解各版本的变更。
 
 ## 项目文档

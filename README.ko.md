@@ -99,6 +99,8 @@ dotnet publish src/Switchboard.App/Switchboard.App.csproj `
   -p:DebugSymbols=false
 ~~~
 
+배포 빌드는 LICENSE.txt와, 함께 들어가는 외부 구성 요소의 고지를 담은 licenses 폴더도 만듭니다. 둘 다 배포 ZIP에 넣으세요.
+
 배포 ZIP 이름은 Switchboard-v{버전}-win-x64-Portable.zip 형식을 사용합니다. 버전별 변경 사항은 [CHANGELOG.md](CHANGELOG.md)에서 확인할 수 있습니다.
 
 ## 프로젝트 문서

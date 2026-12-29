@@ -11,6 +11,18 @@ This file is the canonical, detailed English changelog. For every GitHub Release
 - **Security notices, data-loss risks, breaking changes, installation changes, and required user actions:** provide the complete information in all four languages.
 - **Internal refactors, test-only work, and developer-tooling changes:** may remain in the English changelog when they do not affect users.
 
+## [Unreleased]
+
+### Added
+
+- The published folder now contains LICENSE.txt and a licenses folder with the notices shipped in the bundled third-party packages.
+- Diagnostics log entries for Alt+Tab misses now include when the keyboard hook last ran, how it judged the last Tab press, whether that press was injected, the Ctrl/Shift state, and whether Switchboard and the previous window run elevated or with UI access. Other keys and window titles are never recorded, and which keys are passed or blocked is unchanged. The cause of the misses is not yet known.
+
+### Fixed
+
+- Closing the overlay with Alt+Tab no longer shrinks a maximized or snapped window; only a minimized window is restored.
+- Building from source works with any installed .NET 10 SDK instead of only the 10.0.1xx band.
+
 ## [0.4.2] - 2026-10-12
 
 A patch release for delayed Alt+Tab processing and repeated overlay flicker after opening Switchboard from the tray.

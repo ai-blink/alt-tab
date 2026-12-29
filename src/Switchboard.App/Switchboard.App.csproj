@@ -28,4 +28,24 @@
     <Resource Include="Assets\switchboard-icon.ico" />
   </ItemGroup>
 
+  <!-- Puts Switchboard's license and the license files shipped inside the packages actually published
+       beside the executable, so the Portable ZIP always carries notices that match its contents. -->
+  <Target Name="CopyLicensesToPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <_LicensedPackage Include="@(RuntimeCopyLocalItems->'%(NuGetPackageId)')"
+                        Root="$(NuGetPackageRoot)$([System.String]::Copy('%(RuntimeCopyLocalItems.NuGetPackageId)').ToLowerInvariant())/%(RuntimeCopyLocalItems.NuGetPackageVersion)/" />
+      <!-- The SDK also resolves the ASP.NET Core pack, but nothing from it is published. -->
+      <_LicensedPackage Include="@(ResolvedRuntimePack)" Condition="'%(ResolvedRuntimePack.FrameworkName)' != 'Microsoft.AspNetCore.App'" Root="%(ResolvedRuntimePack.PackageDirectory)/" />
+    </ItemGroup>
+    <ItemGroup>
+      <_LicenseFile Include="%(_LicensedPackage.Root)LICENSE*;%(_LicensedPackage.Root)*THIRD*PARTY*NOTICES*;%(_LicensedPackage.Root)*.nuspec"
+                    PackageId="%(_LicensedPackage.Identity)" />
+      <_PackageWithLicense Include="@(_LicenseFile->'%(PackageId)')" />
+      <_PackageWithoutLicense Include="@(_LicensedPackage)" Exclude="@(_PackageWithLicense)" />
+    </ItemGroup>
+    <Error Condition="'@(_PackageWithoutLicense)' != ''" Text="No license file found for: @(_PackageWithoutLicense)" />
+    <Copy SourceFiles="..\..\LICENSE" DestinationFiles="$(PublishDir)LICENSE.txt" />
+    <Copy SourceFiles="@(_LicenseFile)" DestinationFiles="@(_LicenseFile->'$(PublishDir)licenses\%(PackageId)\%(Filename)%(Extension)')" />
+  </Target>
+
 </Project>

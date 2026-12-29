@@ -98,6 +98,8 @@ dotnet publish src/Switchboard.App/Switchboard.App.csproj `
   -p:DebugSymbols=false
 ~~~
 
+Publishing also writes LICENSE.txt and a licenses folder with the notices of the bundled third-party components. Include both in the release ZIP.
+
 Release ZIP files use the Switchboard-v{version}-win-x64-Portable.zip naming convention. See [CHANGELOG.md](CHANGELOG.md) for version-by-version changes.
 
 ## Project documentation
